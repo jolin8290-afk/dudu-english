@@ -454,10 +454,39 @@ const ISLANDS=[
   {k:'ear',rule:'ear 唸 /ɪr/（像「一兒」）',t:/ear/,w:[['fear','害怕'],['year','年'],['clear','清楚的'],['hear','聽見']]}
  ],
  read:['Dad puts sauce on the pizza.','In June, Sue brings her flute to class.','My baby brother likes to drink milk.','Ben and Pam sit in a tent.','I was at the restaurant on Monday.','I was full because I had a big dinner.','He puts his ear close to the chair.'],
- monsters:[['🚌','公車站怪'],['🦷','蛀牙怪'],['🌆','城市巨人王']]}
+ monsters:[['🚌','公車站怪'],['🦷','蛀牙怪'],['🌆','城市巨人王']]},
+
+{id:'i12',name:'拼讀密室島',emoji:'🧩',color:'#9575cd',sub:'Phonics 拼讀總整理：聽聲音拼出字母組合（ea／ee、ou／ow、igh、au／aw、ue、air、ear、dge、ar、or、er／ir／ur、mb）',
+ lab:true,grammar:[],
+ // c=字母組合、alt=聽起來很像的錯誤拼法
+ phonics:[
+  {k:'ea',c:'ea',alt:['ee','e','ie'],rule:'ea 唸長音 e',w:[['team','隊伍'],['beach','海灘'],['leaf','葉子'],['eat','吃'],['speak','說']]},
+  {k:'ee',c:'ee',alt:['ea','e','ie'],rule:'ee 唸長音 e',w:[['sweet','甜的'],['green','綠色'],['sleep','睡覺'],['tree','樹'],['week','星期']]},
+  {k:'ou',c:'ou',alt:['ow','o','aw'],rule:'ou 唸 /au/（像「澳」）',w:[['mouse','老鼠'],['shout','大叫'],['sound','聲音'],['house','房子']]},
+  {k:'ow',c:'ow',alt:['ou','o','aw'],rule:'ow 唸 /au/（像「澳」）',w:[['owl','貓頭鷹'],['town','城鎮'],['brown','棕色'],['down','向下'],['clown','小丑']]},
+  {k:'igh',c:'igh',alt:['i','ie','y'],rule:'igh 唸長音 i（像 eye）',w:[['night','晚上'],['light','光'],['bright','明亮的'],['high','高的']]},
+  {k:'au',c:'au',alt:['aw','o','ou'],rule:'au 唸 /ɔ/（像「喔」）',w:[['sauce','醬汁'],['pause','暫停'],['autumn','秋天']]},
+  {k:'aw',c:'aw',alt:['au','o','ow'],rule:'aw 唸 /ɔ/（像「喔」）',w:[['draw','畫'],['yawn','打哈欠'],['straw','吸管'],['hawk','老鷹'],['lawn','草地']]},
+  {k:'ue',c:'ue',alt:['oo','ew','u'],rule:'ue 唸長音 u（像「烏」）',w:[['blue','藍色'],['glue','膠水'],['true','真的']]},
+  {k:'air',c:'air',alt:['aer','ayr','eir'],rule:'air 唸 /ɛr/（像「愛兒」）',w:[['chair','椅子'],['hair','頭髮'],['pair','一雙'],['stair','樓梯'],['fair','園遊會']]},
+  {k:'ear',c:'ear',alt:['eer','ere','ier'],rule:'ear 唸 /ɪr/（像「一兒」）',w:[['year','年'],['hear','聽見'],['clear','清楚的'],['fear','害怕'],['near','靠近']]},
+  {k:'dge',c:'dge',alt:['ge','j','gg'],rule:'dge 唸 /dʒ/（像「居」）',w:[['bridge','橋'],['fridge','冰箱'],['badge','徽章'],['edge','邊緣']]},
+  {k:'ar',c:'ar',alt:['or','ur','arr','ahr'],rule:'ar 唸 /ar/（像「阿」加捲舌）',w:[['shark','鯊魚'],['barn','穀倉'],['farm','農場'],['park','公園'],['star','星星']]},
+  {k:'or',c:'or',alt:['ar','oar','our'],rule:'or 唸 /or/（像「歐」加捲舌）',w:[['fork','叉子'],['short','短的'],['horse','馬'],['corn','玉米'],['storm','暴風雨']]},
+  {k:'er',c:'er',alt:['ir','ur','ar'],rule:'er 唸 /ɚ/（捲舌「兒」）',w:[['her','她的'],['water','水'],['finger','手指'],['winter','冬天']]},
+  {k:'ir',c:'ir',alt:['er','ur','ar'],rule:'ir 唸 /ɚ/（捲舌「兒」）',w:[['dirt','泥土'],['first','第一'],['shirt','襯衫'],['bird','鳥']]},
+  {k:'ur',c:'ur',alt:['er','ir','ar'],rule:'ur 唸 /ɚ/（捲舌「兒」）',w:[['purple','紫色'],['turkey','火雞'],['hurt','受傷'],['nurse','護理師']]},
+  {k:'mb',c:'mb',alt:['m','mm','nb'],rule:'mb 的 b 不發音',w:[['lamb','小羊'],['thumb','大拇指'],['climb','爬'],['comb','梳子']]}
+ ],
+ read:['Our team is ready for a trip to the beach.','The owl sees a brown cow in town.','We ride under the bright moonlight.','Dad puts sauce on the pizza.','In June, Sue brings her flute to class.','A girl in a red shirt plays with her cat.','He puts his ear close to the chair.'],
+ monsters:[['🔐','密碼鎖怪'],['🧟','亂拼殭屍'],['🧙','拼字大魔法師']]}
 ];
 // 發音島的單字與拼字從 phonics 產生
 (function(){const p=ISLANDS[7];p.words=[];p.phonics.forEach(g=>g.w.forEach(w=>p.words.push(w)));p.spell=p.words.filter(w=>w[0].length<=6);})();
+// 拼讀密室島：單字從 phonics 產生，規則用字母組合比對
+ISLANDS.filter(i=>i.lab).forEach(p=>{p.words=[];p.phonics.forEach(g=>{g.t=new RegExp(g.c);g.w.forEach(w=>p.words.push(w));});p.spell=p.words.filter(w=>w[0].length<=7);});
+// 錯誤拼法剛好是另一個真的字（同音字或容易搞混）就不要出
+const LAB_SKIP=['teem','beech','sweat','reed','blew','hi','pear','hear','fear','here','deer','hare','stare','fare','fir','fur','pork','burn','born','form','firm','egg','hoarse','tern','turn','perk','her','lam','ham','clime','com','stor','heir','bern'];
 const ALLWORDS=[];ISLANDS.forEach(isl=>{isl.words.forEach(w=>ALLWORDS.push(w));(isl.spell||[]).forEach(w=>ALLWORDS.push(w));});
 
 /* ---------- 工具 ---------- */
@@ -694,6 +723,17 @@ function rhymeQ(isl,gp){
   const others=[];isl.phonics.forEach(g=>{if(g!==gp)g.w.forEach(w=>{if(!gp.t.test(w[0]))others.push(w[0]);});});
   return {type:'rhyme',title:'🔤 發音規則',bigEn:a[0],rule:`哪一個字跟 ${a[0]} 一樣是「${gp.rule}」？`,options:shuffle([b[0],...shuffle(others).slice(0,3)]),answer:b[0],after:a[0]+', '+b[0],log:{k:'w:'+b[0],en:b[0],zh:b[1]}};
 }
+// 拼讀：挖掉字母組合，聽發音選出正確的組合
+function chunkQ(isl,gp,w){
+  const i=w[0].indexOf(gp.c),shown=w[0].slice(0,i)+'＿'+w[0].slice(i+gp.c.length);
+  const pool=[...gp.alt,...shuffle(isl.phonics.map(g=>g.c))].filter((c,n,a)=>c!==gp.c&&a.indexOf(c)===n);
+  return {type:'chunk',title:'🧩 聽發音，空格要填哪一組字母？',bigEn:shown,sayIt:w[0],rule:'中文：'+w[1],options:shuffle([gp.c,...pool.slice(0,3)]),answer:gp.c,after:w[0],log:{k:'w:'+w[0],en:w[0],zh:w[1]}};
+}
+// 拼讀：聽發音，選出正確的拼法（錯的選項是把字母組合換成聽起來很像的拼法）
+function hearSpellQ(gp,w){
+  const i=w[0].indexOf(gp.c),fakes=gp.alt.map(a=>w[0].slice(0,i)+a+w[0].slice(i+gp.c.length)).filter(x=>x!==w[0]&&!LAB_SKIP.includes(x));
+  return {type:'listen',title:'🎧 聽聽看，哪一個拼法是對的？',say:w[0],options:shuffle([w[0],...shuffle(fakes).slice(0,3)]),answer:w[0],after:w[0]+'：'+w[1],log:{k:'w:'+w[0],en:w[0],zh:w[1]}};
+}
 function findPast(base){for(const isl of ISLANDS)for(const p of (isl.past||[]))if(p[0]===base)return p;return null;}
 function findWord(en){return ALLWORDS.find(w=>w[0]===en);}
 
@@ -713,10 +753,12 @@ function buildBank(isl,ii){
   (isl.grammar||[]).forEach((g,gi)=>b.grammar.push(()=>grammarQ(ii,gi)));
   (isl.past||[]).forEach(p=>b.past.push(()=>pastQ(p)));
   (isl.phonics||[]).forEach(gp=>b.rhyme.push(()=>rhymeQ(isl,gp)));
+  if(isl.lab){b.chunk=[];b.hspell=[];b.zh2en=[];b.en2zh=b.en2zh.slice(0,6);
+    isl.phonics.forEach(gp=>gp.w.forEach(w=>{b.chunk.push(()=>chunkQ(isl,gp,w));b.hspell.push(()=>hearSpellQ(gp,w));}));}
   Object.keys(b).forEach(k=>b[k]=shuffle(b[k]));
   return b;
 }
-const ROT=['listen','grammar','zh2en','spell','past','en2zh','rhyme','grammar','listen','past','zh2en','spell','rhyme'];
+const ROT=['listen','grammar','chunk','zh2en','spell','past','hspell','en2zh','rhyme','grammar','chunk','listen','past','hspell','zh2en','spell','rhyme'];
 
 /* ---------- 打怪 ---------- */
 let B=null;
